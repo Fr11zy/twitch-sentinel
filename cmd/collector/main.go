@@ -19,9 +19,9 @@ type ChatMessage struct {
 }
 
 func main() {
-	err := godotenv.Load("/home/fr11zy/twitch-sentinel/.env")
+	err := godotenv.Load()
 	if err != nil {
-		log.Fatal("Критическая ошибка: файл .env не найден ни в текущей папке, ни в корне проекта!")
+		log.Fatal("Файл .env не найден!")
 	}
 
 	botName := os.Getenv("TWITCH_BOT_NAME")
@@ -46,13 +46,13 @@ func main() {
 			User:    message.User.Name,
 			Text:    message.Message,
 		}
-		
+
 		msgBytes, err := json.Marshal(chatMsg)
 		if err != nil {
 			log.Println("Ошибка упаковки JSON:", err)
 			return
 		}
-		
+
 		err = rabbitClient.Publish(msgBytes)
 		if err != nil {
 			log.Println(err)
