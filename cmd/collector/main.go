@@ -37,7 +37,7 @@ func main() {
 	defer rabbitClient.Close()
 
 	client.OnConnect(func() {
-		fmt.Println("✅ Успешное соединение с сервером Twitch IRC!")
+		fmt.Println("Успешное соединение с сервером Twitch IRC!")
 	})
 
 	client.OnPrivateMessage(func(message tw.PrivateMessage) {
@@ -57,7 +57,7 @@ func main() {
 		if err != nil {
 			log.Println(err)
 		} else {
-			fmt.Printf("В очередь ушло: [%s] %s\n", chatMsg.User, chatMsg.Text)
+			fmt.Printf("[Service-Collector] В очередь ушло: [%s] %s\n", chatMsg.User, chatMsg.Text)
 		}
 	})
 
