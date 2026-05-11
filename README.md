@@ -5,7 +5,7 @@
 ## 🛠 Стек технологий
 
 * **Backend (Core):** Go (быстрый сбор данных и модерация)
-* **ML Engine:** Python + TensorFlow (глубокий семантический анализ)
+* **ML Engine:** Python + PyTorch (глубокий семантический анализ)
 * **Message Broker:** RabbitMQ + Celery (асинхронный транспорт сообщений)
 * **Databases:** PostgreSQL (реляционные данные), ClickHouse (аналитика и логи)
 * **Infrastructure:** Docker, Docker Compose
